@@ -1,122 +1,332 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+const projectsData = [
+  {
+    id: 1,
+    title: "BantayAsukal — Diabetes Management Mobile App",
+    role: "Project Manager & Full-Stack Developer",
+    period: "July 2026 – Present",
+    category: "Mobile & AI",
+    highlights: [
+      "Led Agile-Waterfall hybrid planning, 6-sprint execution, and system architecture using React Native, Node.js (Express), and Supabase.",
+      "Integrated the Gemini API with local DOST-FNRI nutrition datasets and a RAG pipeline for grounded responses and Filipino meal recognition over REST APIs.",
+      "Validated nutrition content with IT and health experts and conducted User Acceptance Testing (UAT) with 25 participants.",
+    ],
+    tech: [
+      "React Native",
+      "Node.js",
+      "Express",
+      "Supabase",
+      "Gemini API",
+      "RAG",
+      "REST APIs",
+    ],
+  },
+  {
+    id: 2,
+    title: "Network & REST API Automation Pipeline (Cisco DevNet)",
+    role: "Scrum Leader & Developer",
+    period: "November 2026 – Present",
+    category: "DevNet & Automation",
+    highlights: [
+      "Led an Agile Scrum team to build an automated CI/CD deployment tracker integrating GitHub Webhooks, Jenkins, Python, and the Webex Teams REST API.",
+      "Developed automated Python unit tests and Jenkinsfiles to validate incoming commits and trigger real-time build notifications over HTTPS.",
+      "Enforced GitHub branching workflows and pull request code reviews across team branches.",
+    ],
+    tech: ["Python", "Jenkins", "GitHub Webhooks", "Webex REST API", "CI/CD"],
+  },
+  {
+    id: 3,
+    title: "CraftsByEanne E-Commerce Platform",
+    role: "Backend Developer",
+    period: "August 2025 – May 2026",
+    category: "Web",
+    highlights: [
+      "Co-authored the System Design Document (SDD) and architected a normalized MySQL database alongside PHP backend logic for product catalogs, authentication, and checkout.",
+      "Improved checkout reliability and query execution by resolving functional and database defects with QA teammates.",
+    ],
+    tech: ["PHP", "MySQL", "System Design", "Backend Architecture"],
+  },
+];
+
+const skillGroups = [
+  {
+    label: "Languages",
+    items: [
+      "Python",
+      "Java",
+      "Kotlin",
+      "PHP",
+      "JavaScript",
+      "SQL",
+      "HTML5 / CSS3",
+    ],
+  },
+  {
+    label: "Frameworks & Mobile",
+    items: [
+      "React",
+      "React Native (Expo)",
+      "Laravel",
+      "Android Studio",
+      "ASP.NET",
+    ],
+  },
+  {
+    label: "Databases & APIs",
+    items: ["MySQL", "MongoDB", "Firebase", "Supabase", "RESTful APIs", "JSON"],
+  },
+  {
+    label: "DevNet, Tools & Networking",
+    items: [
+      "Python Automation",
+      "Git & GitHub",
+      "Unix / Linux",
+      "Cisco Networking (CCNA)",
+      "Figma",
+    ],
+  },
+];
+
+const certifications = [
+  {
+    name: "CCNA: Enterprise Networking, Security, and Automation",
+    issuer: "Cisco",
+    year: "2026",
+  },
+  { name: "Python Essentials 1", issuer: "Cisco", year: "2026" },
+  { name: "Laravel From Scratch", issuer: "Packt", year: "2026" },
+  { name: "CCNA: Introduction to Networks", issuer: "Cisco", year: "2025" },
+  { name: "Cisco DevNet Associate", issuer: "Cisco", year: "In Progress" },
+];
+
+export default function App() {
+  const [filter, setFilter] = useState("All");
+  const [darkMode, setDarkMode] = useState(true);
+
+  const categories = ["All", "Mobile & AI", "DevNet & Automation", "Web"];
+  const filteredProjects =
+    filter === "All"
+      ? projectsData
+      : projectsData.filter((project) => project.category === filter);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className={darkMode ? "app dark" : "app light"}>
+      <nav className="navbar">
+        <div className="nav-container">
+          <a href="#top" className="logo">
+            LP<span>.dev</span>
+          </a>
+          <div className="nav-links">
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+            <button
+              className="theme-btn"
+              onClick={() => setDarkMode(!darkMode)}
+              aria-label="Toggle color theme"
+            >
+              {darkMode ? "Light" : "Dark"}
+            </button>
+          </div>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+      </nav>
+
+      <main id="top" className="container">
+        {/* HERO SECTION */}
+        <header className="hero">
+          <p className="badge">
+            BS Information Technology — Web & Mobile Development
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+          <h1>Leonard Rael J. Panergo</h1>
+          <p className="subtitle">
+            Full-Stack Web & Mobile Developer and Cisco DevNet practitioner
+            building AI-assisted mobile apps, automated CI/CD pipelines, and
+            scalable backend systems.
+          </p>
+          <div className="hero-actions">
+            <a href="#projects" className="btn primary">
+              View Projects
+            </a>
+            <a
+              href="https://github.com/noah214"
+              target="_blank"
+              rel="noreferrer"
+              className="btn secondary"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://linkedin.com/in/leonard-panergo-88b996363"
+              target="_blank"
+              rel="noreferrer"
+              className="btn secondary"
+            >
+              LinkedIn
+            </a>
+          </div>
+        </header>
 
-      <div className="ticks"></div>
+        {/* PROJECTS SECTION */}
+        <section id="projects" className="section">
+          <div className="section-header">
+            <h2>Featured Projects</h2>
+            <div className="filter-group">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  className={
+                    filter === cat ? "filter-btn active" : "filter-btn"
+                  }
+                  onClick={() => setFilter(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <div className="projects-grid">
+            {filteredProjects.map((project) => (
+              <article key={project.id} className="card project-card">
+                <div className="project-top">
+                  <span className="category-pill">{project.category}</span>
+                  <span className="period">{project.period}</span>
+                </div>
+                <h3>{project.title}</h3>
+                <p className="role">{project.role}</p>
+                <ul className="highlights">
+                  {project.highlights.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+                <div className="tech-tags">
+                  {project.tech.map((t) => (
+                    <span key={t} className="tag">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        {/* TECHNICAL SKILLS SECTION */}
+        <section id="skills" className="section">
+          <h2>Technical Skills</h2>
+          <div className="skills-grid">
+            {skillGroups.map((group) => (
+              <div key={group.label} className="card skill-card">
+                <h3>{group.label}</h3>
+                <div className="tech-tags">
+                  {group.items.map((skill) => (
+                    <span key={skill} className="tag">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* EDUCATION & CERTIFICATIONS */}
+        <section id="education" className="section two-col">
+          <div>
+            <h2>Education</h2>
+            <div className="card edu-card">
+              <h3>University of Santo Tomas</h3>
+              <p className="role">
+                BS in Information Technology (Web & Mobile Development)
+              </p>
+              <p className="period">
+                Manila, Philippines • Expected Graduation: July 2027
+              </p>
+              <p className="honor">
+                Dean's Lister (AY 2023–2024, 2024–2025, 2025–2026)
+              </p>
+              <p className="coursework">
+                <strong>Relevant Coursework:</strong> Web Systems &
+                Technologies, Mobile Application Development, Database
+                Management Systems, Data Structures & Algorithms, Network
+                Administration, DevNet & Network Automation
+              </p>
+            </div>
+
+            <div className="card edu-card" style={{ marginTop: "1rem" }}>
+              <h3>Colegio de Santa Ana</h3>
+              <p className="role">
+                Senior High School — STEM Strand (High Honors)
+              </p>
+              <p className="period">
+                Taguig, Philippines • Graduated July 2023
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h2>Certifications</h2>
+            <div className="card cert-card">
+              <ul className="cert-list">
+                {certifications.map((cert) => (
+                  <li key={cert.name} className="cert-item">
+                    <div>
+                      <strong>{cert.name}</strong>
+                      <span>{cert.issuer}</span>
+                    </div>
+                    <span className="cert-year">{cert.year}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* CONTACT SECTION */}
+        <section id="contact" className="section contact-section">
+          <div className="card contact-card">
+            <h2>Get In Touch</h2>
+            <p>
+              Open to software engineering, web & mobile development, and DevNet
+              internship opportunities in Metro Manila or remote.
+            </p>
+            <div className="contact-links">
+              <a href="mailto:leonardpanergo@gmail.com" className="btn primary">
+                leonardpanergo@gmail.com
+              </a>
+              <a
+                href="https://github.com/noah214"
+                target="_blank"
+                rel="noreferrer"
+                className="btn secondary"
+              >
+                github.com/noah214
+              </a>
+              <a
+                href="https://linkedin.com/in/leonard-panergo-88b996363"
+                target="_blank"
+                rel="noreferrer"
+                className="btn secondary"
+              >
+                LinkedIn Profile
+              </a>
+            </div>
+            <p className="location">
+              Taguig City, Metro Manila, Philippines • +63 967-340-4364
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <p>
+          © {new Date().getFullYear()} Leonard Rael J. Panergo. Built with React
+          & Vite.
+        </p>
+      </footer>
+    </div>
+  );
 }
-
-export default App
